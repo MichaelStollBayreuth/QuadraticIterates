@@ -267,7 +267,7 @@ automation:
         meet Mathlib quality standards. It was fully replaced (see next entry).
     - method: "agent"
       models: ["claude-opus-4.8", "claude-fable-5", "claude-opus-5", "claude-fable-5.1",
-        "claude-opus-5.5"]
+        "claude-opus-5.5", "claude-opus-5.6"]
       framework: "Claude Code"
       tool_setup: >
         Interactive agent sessions directed by the author, with project-specific style and
@@ -367,6 +367,10 @@ automation:
         comparator configuration certifying the integer challenges along it, and the two
         blueprints merged as the two parts of one document after an audit of its dependency
         graph.
+        The update to Lean and Mathlib v4.37.1 (2026-12-22) was done with claude-opus-5.6: the
+        build fixes, and a simplification pass that expresses the square classes through
+        Mathlib's `Units.ModPow` and removes material this makes superfluous, each step gated by
+        the verification chain and the comparator.
   spend_usd: "subscription-based usage (no metered API spend)"
   notes: >
     Two-phase process: a discarded fully autonomous first version, then an author-directed

@@ -329,7 +329,7 @@ vanishes iff the corresponding product of the `b_d` is a square
 private lemma sum_eq_zero_iff (h₀ : a ≠ 0) (h₁ : a ≠ -1) (s : Finset (bSeqSquareIndices a)) :
     ∑ d ∈ s, ((if bSeq a d < 0 then 1 else 0 : ZMod 2),
       (if Squarefree (d : ℕ) ∧ ¬IsSquare a.den then 1 else 0 : ZMod 2)) = 0 ↔
-      0 < ∏ d ∈ s, bSeq a d ∧ (IsSquare a.den ∨ Even #{d ∈ s | Squarefree d.1}) := by
+      0 < ∏ d ∈ s, bSeq a d ∧ (IsSquare a.den ∨ Even #{d ∈ s | Squarefree d.val}) := by
   rw [Prod.ext_iff, Prod.fst_sum, Prod.snd_sum, Prod.fst_zero, Prod.snd_zero, sum_boole, sum_boole,
     ZMod.natCast_eq_zero_iff_even, ZMod.natCast_eq_zero_iff_even,
     ← prod_pos_iff_even_card (f := fun d : bSeqSquareIndices a ↦ bSeq a d)
@@ -350,7 +350,7 @@ theorem twoIndependent_cSeq_iff_linearIndependent (h₀ : a ≠ 0) (h₁ : a ≠
   simp_rw [Ne, sum_eq_zero_iff h₀ h₁]
   refine ⟨fun h s hs ⟨hpos, hsq⟩ ↦ ?_, fun h T hT hD hpos ↦ ?_⟩
   · obtain ⟨h1, h2⟩ := h (s.map (.subtype _)) hs.map (fun d hd ↦ by
-      obtain ⟨d, -, rfl⟩ := mem_map.mp hd; exact d.2) (by rwa [prod_map])
+      obtain ⟨d, -, rfl⟩ := mem_map.mp hd; exact d.property) (by rwa [prod_map])
     rw [filter_map, card_map] at h2
     exact hsq.elim h1 (Nat.not_even_iff_odd.mpr h2)
   · have hsT := subtype_map_of_mem (p := (· ∈ bSeqSquareIndices a)) hD

@@ -48,9 +48,6 @@ variable {R : Type*} [CommRing R]
 
 lemma X_sq_add_C_comp_neg_X (c : R) : (X ^ 2 + C c).comp (-X) = X ^ 2 + C c := by simp
 
-@[simp] theorem natDegree_comp_neg_X (p : R[X]) : (p.comp (-X)).natDegree = p.natDegree :=
-  natDegree_eq_of_degree_eq degree_comp_neg_X
-
 theorem comp_neg_X_eq_or_eq_neg_of_associated [IsDomain R] {p : R[X]} (hp : p ≠ 0)
     (h : Associated (p.comp (-X)) p) :
     p.comp (-X) = p ∨ p.comp (-X) = -p := by

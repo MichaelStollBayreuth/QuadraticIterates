@@ -22,7 +22,7 @@ variable {ι M : Type*} [CommMonoid M]
 
 @[to_additive]
 theorem prod_filter_coe_sort (s : Finset ι) (p : ι → Prop) [DecidablePred p] (f : ι → M) :
-    ∏ x : ↥s with p x.1, f x = ∏ x ∈ s with p x, f x := by
+    ∏ x : ↥s with p x.val, f x = ∏ x ∈ s with p x, f x := by
   rw [prod_filter, prod_filter, prod_coe_sort s fun x ↦ if p x then f x else 1]
 
 end Finset

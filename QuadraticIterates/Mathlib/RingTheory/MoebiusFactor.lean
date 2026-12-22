@@ -127,7 +127,7 @@ lemma factorization_numProd_sub_denProd {c : ℕ → R} (hc : ∀ d ≥ 1, c d �
       ne_zero_of_mem_divisorsAntidiagonal hc (Finset.mem_of_mem_filter x hx),
     factorization_prod fun x hx ↦
       ne_zero_of_mem_divisorsAntidiagonal hc (Finset.mem_of_mem_filter x hx),
-    Finsupp.finsetSum_apply, Finsupp.finsetSum_apply, Finset.sum_filter, Finset.sum_filter]
+    sum_apply, sum_apply, Finset.sum_filter, Finset.sum_filter]
   push_cast
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun x _ ↦ ?_
@@ -240,7 +240,7 @@ theorem factorization_moebiusFactorR {c : ℕ → R} (hc : ∀ d ≥ 1, c d ≠ 
       = ∑ x ∈ n.divisorsAntidiagonal, μ x.1 * (factorization (c x.2) p : ℤ) := by
   have hkey : factorization (moebiusFactorR c n) p + factorization (denProd c n) p
       = factorization (numProd c n) p := by
-    rw [← Finsupp.add_apply, ← factorization_mul (moebiusFactorR_ne_zero hc hsd hn)
+    rw [← add_apply, ← factorization_mul (moebiusFactorR_ne_zero hc hsd hn)
       (denProd_ne_zero hc n), moebiusFactorR_mul_denProd hc hsd hn]
   lia [factorization_numProd_sub_denProd hc n p]
 

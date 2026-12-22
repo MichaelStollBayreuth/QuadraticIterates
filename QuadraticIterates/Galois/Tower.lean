@@ -103,7 +103,7 @@ theorem splittingField_succ_eq_sup_adjoin (n : ℕ) (g : AlgebraicClosure ℚ �
     (sup_le (splittingField_le_succ a n) (IntermediateField.adjoin_le_iff.mpr ?_))
   · have hgmem : g (β ^ 2 + a) ∈ splittingField a n ⊔
         IntermediateField.adjoin ℚ (g '' (fℚ[a, n].rootSet (AlgebraicClosure ℚ))) :=
-      IsConcreteLE.le_iff.mp le_sup_right (IntermediateField.subset_adjoin ℚ _
+      le_iff_mem_imp_mem.mp le_sup_right (IntermediateField.subset_adjoin ℚ _
         ⟨_, (mem_rootSet_iteratedPoly_succ a n β).mp hβ, rfl⟩)
     exact (sq_eq_sq_iff_eq_or_eq_neg.mp (show β ^ 2 = g (β ^ 2 + a) ^ 2 by
       rw [hg, add_sub_cancel_right])).elim (· ▸ hgmem) (· ▸ neg_mem hgmem)
@@ -167,7 +167,7 @@ theorem isPGroup_galoisGroup (n : ℕ) : IsPGroup 2 (GaloisGroup a n) := by
   rw [map_one, ← map_pow]
   exact Equiv.ext fun β ↦ Subtype.ext <|
     (Gal.galActionHom_restrict F (AlgebraicClosure ℚ) (φ ^ 2 ^ n) β).trans
-      (pow_two_pow_apply_root a φ β.2)
+      (pow_two_pow_apply_root a φ β.property)
 
 /-- Odoni's embedding theorem: `Ω_n` embeds into `[C₂]ⁿ`, being a `2`-group acting faithfully on
 the at most `2 ^ n` roots of `f_n`. -/

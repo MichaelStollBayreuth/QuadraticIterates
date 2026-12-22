@@ -76,7 +76,7 @@ theorem twoIndependent_iff_forall_fin [CommMonoid M] {v : ℕ → M} :
   refine ⟨fun h n ↦ h.comp _ Fin.val_injective,
     fun h ↦ twoIndependent_iff_forall_finset.mpr fun S ↦ ?_⟩
   obtain ⟨n, hn⟩ := S.exists_nat_subset_range
-  exact (h n).comp (fun i : S ↦ ⟨i, Finset.mem_range.mp (hn i.2)⟩)
+  exact (h n).comp (fun i : S ↦ ⟨i, Finset.mem_range.mp (hn i.property)⟩)
     fun _ _ hij ↦ Subtype.ext congr(Fin.val $hij)
 
 theorem twoIndependent_fin_two_iff [CommMonoid M] {v : Fin 2 → M} :
@@ -125,7 +125,7 @@ private theorem twoIndependent_iff_linearIndependent_of_finite [Finite ι] {L : 
 `𝔽₂`-linearly independent. -/
 theorem twoIndependent_iff_linearIndependent {L : Type*} [Field L] [DecidableEq L] (v : ι → L) :
     TwoIndependent v ↔ LinearIndependent (ZMod 2) fun i ↦ sqClass (v i) := by
-  rw [twoIndependent_iff_forall_finset, linearIndependent_iff_finset_linearIndependent]
+  rw [twoIndependent_iff_forall_finset, linearIndependent_iff_linearIndepOn_finset]
   exact congr(∀ s, $(twoIndependent_iff_linearIndependent_of_finite _))
 
 /-- Square roots of a 2-independent family of radicands `r : ι → L` generate an extension of the

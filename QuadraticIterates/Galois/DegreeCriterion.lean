@@ -65,7 +65,7 @@ square roots generate `K_{n+1}` over `K_n`. -/
 noncomputable def rootShift (n : ℕ) (β : fℚ[a, n].rootSet (AlgebraicClosure ℚ)) :
     ↥(splittingField a n) :=
   ⟨(β : AlgebraicClosure ℚ) - a,
-    sub_mem (IntermediateField.subset_adjoin ℚ _ β.2) (SubfieldClass.ratCast_mem _ a)⟩
+    sub_mem (IntermediateField.subset_adjoin ℚ _ β.property) (SubfieldClass.ratCast_mem _ a)⟩
 
 @[simp] lemma coe_rootShift (n : ℕ) (β : fℚ[a, n].rootSet (AlgebraicClosure ℚ)) :
     (rootShift a n β : AlgebraicClosure ℚ) = (β : AlgebraicClosure ℚ) - a := rfl
@@ -76,7 +76,7 @@ variable {a}
 lemma rootShift_ne_zero {n : ℕ} (hc : cSeq a (n + 1) ≠ 0)
     (β : fℚ[a, n].rootSet (AlgebraicClosure ℚ)) :
     rootShift a n β ≠ 0 :=
-  fun h ↦ sub_ratCast_ne_zero_of_mem_rootSet hc β.2 congr(Subtype.val $h)
+  fun h ↦ sub_ratCast_ne_zero_of_mem_rootSet hc β.property congr(Subtype.val $h)
 
 /-- For irreducible `f_n` with `c_{n+1} ≠ 0`, the relative degree `[K_{n+1} : K_n]` equals
 `2 ^ (2^n - d)`, where `d` is the `𝔽₂`-dimension of the multiquadratic relations among the shifted
@@ -213,7 +213,7 @@ lemma isSquare_algebraMap_iff_exists_mul_prod {n : ℕ}
     (hindep : TwoIndependent fun i : Fin n ↦ cSeq a ((i : ℕ) + 1)) (c : ℚ) :
     IsSquare (algebraMap ℚ ↥(splittingField a n) c) ↔
       ∃ S : Finset (Fin n), IsSquare (c * ∏ i ∈ S, cSeq a ((i : ℕ) + 1)) := by
-  choose x hx using fun i : Fin n ↦ (isSquare_algebraMap_cSeq i.2).exists_sq
+  choose x hx using fun i : Fin n ↦ (isSquare_algebraMap_cSeq i.isLt).exists_sq
   rw [isSquare_algebraMap_iff_exists_sq_eq hiso hindep (fun i ↦ (hx i).symm) c,
     ← Set.image_univ, ← Finset.coe_univ,
     IntermediateField.exists_mem_adjoin_sq_eq_algebraMap_iff (fun i _ ↦ (hx i).symm)
