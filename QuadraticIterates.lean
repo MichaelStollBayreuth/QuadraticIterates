@@ -32,7 +32,6 @@ public import QuadraticIterates.Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import QuadraticIterates.Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import QuadraticIterates.Mathlib.Algebra.GCDMonoid.Basic
 public import QuadraticIterates.Mathlib.Algebra.Group.Nat.Defs
-public import QuadraticIterates.Mathlib.Algebra.Group.Subgroup.Ker
 public import QuadraticIterates.Mathlib.Algebra.Polynomial.EvenComp
 public import QuadraticIterates.Mathlib.Algebra.Polynomial.FieldDivision
 public import QuadraticIterates.Mathlib.Algebra.Polynomial.Roots
