@@ -120,8 +120,8 @@ lemma sqClass_bSeq_eq_sum_divisorsAntidiagonal (ha : ¬IsSquare (-a : ℚ)) (m :
 /-- `F d` is a value of `fun i : Fin n ↦ F (i + 1)` whenever `d ∣ i + 1` for some `i : Fin n`. -/
 private lemma mem_range_of_dvd {α : Type*} (F : ℕ → α) {n : ℕ} {i : Fin n} {d : ℕ}
     (hd : d ∣ (i : ℕ) + 1) : F d ∈ Set.range fun j : Fin n ↦ F ((j : ℕ) + 1) :=
-  have h1 := Nat.pos_of_dvd_of_pos hd i.1.succ_pos
-  ⟨⟨d - 1, by lia [Nat.le_of_dvd i.1.succ_pos hd]⟩, by simp [Nat.sub_add_cancel h1]⟩
+  have h1 := Nat.pos_of_dvd_of_pos hd i.val.succ_pos
+  ⟨⟨d - 1, by lia [Nat.le_of_dvd i.val.succ_pos hd]⟩, by simp [Nat.sub_add_cancel h1]⟩
 
 /-- Section 1, `(b) ↔ (c)`: `c_1, …, c_n` are 2-independent iff `b_1, …, b_n` are 2-independent,
 since their classes in `ℚˣ/(ℚˣ)²` span the same `𝔽₂`-subspace (Möbius inversion in both
@@ -132,7 +132,7 @@ theorem section1_b_iff_c (ha : ¬IsSquare (-a : ℚ)) (n : ℕ) :
   simp only [twoIndependent_iff_linearIndependent]
   refine linearIndependent_iff_of_span_range_eq (le_antisymm ?_ ?_) <;>
     rw [Submodule.span_le, Set.range_subset_iff] <;> intro i
-  · rw [SetLike.mem_coe, sqClass_cSeq_eq_sum_divisors ha i.1.succ_pos]
+  · rw [SetLike.mem_coe, sqClass_cSeq_eq_sum_divisors ha i.val.succ_pos]
     exact Submodule.sum_mem _ fun d hd ↦ Submodule.subset_span
       (mem_range_of_dvd (fun k ↦ sqClass (bSeq a k : ℚ)) (Nat.dvd_of_mem_divisors hd))
   · rw [SetLike.mem_coe, sqClass_bSeq_eq_sum_divisorsAntidiagonal ha]
@@ -157,16 +157,16 @@ theorem section1_of_not_isSquare_abs_bSeq (ha : ¬IsSquare (-a : ℚ)) (n : ℕ)
     (h : ∀ k ≥ 2, k ≤ n → ¬IsSquare |bSeq a k|) :
     Nonempty (GaloisGroup a n ≃* WreathPower n) := by
   have hzero (i : Fin n) (hi : IsSquare (-bSeq a ((i : ℕ) + 1))) : (i : ℕ) = 0 :=
-    Nat.eq_zero_of_not_pos fun hi0 ↦ h _ (by lia) i.2 (isSquare_abs_iff.mpr (.inr hi))
+    Nat.eq_zero_of_not_pos fun hi0 ↦ h _ (by lia) i.isLt (isSquare_abs_iff.mpr (.inr hi))
   have hcop : Pairwise fun i j : Fin n ↦ IsCoprime (bSeq a ((i : ℕ) + 1)) (bSeq a ((j : ℕ) + 1)) :=
-    fun i j hij ↦ isCoprime_bSeq ha i.1.succ_pos j.1.succ_pos (by simpa [Fin.ext_iff] using hij)
+    fun i j hij ↦ isCoprime_bSeq ha i.val.succ_pos j.val.succ_pos (by simpa [Fin.ext_iff] using hij)
   refine ((section1_tfae ha n).out 3 1).mp ?_
   simp only [← intCast_bSeq ha (Nat.le_add_left 1 _)]
   refine (twoIndependent_intCast_iff _).mpr ((twoIndependent_iff_of_pairwise_isCoprime hcop).mpr
     ⟨fun i ↦ ?_, fun i hi j hj ↦ Fin.ext ((hzero i hi).trans (hzero j hj).symm)⟩)
   rcases eq_or_ne (i : ℕ) 0 with hi | hi
   · rwa [hi, zero_add, bSeq_one, ← Rat.isSquare_intCast_iff, Int.cast_neg]
-  · exact fun hsq ↦ h _ (by lia) i.2 (isSquare_abs_iff.mpr (.inl hsq))
+  · exact fun hsq ↦ h _ (by lia) i.isLt (isSquare_abs_iff.mpr (.inl hsq))
 
 /-! ### The `γ`-sequence of the rescaled polynomial -/
 

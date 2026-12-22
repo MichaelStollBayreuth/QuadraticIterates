@@ -122,7 +122,7 @@ theorem finrank_adjoin_sqrt_le_two_pow_ncard {t : Set E} (ht : t.Finite)
 
 theorem isSquare_algebraMap_iff (K : IntermediateField L E) (e : L) :
     IsSquare (algebraMap L K e) ↔ ∃ z ∈ K, z ^ 2 = algebraMap L E e := by
-  refine ⟨fun ⟨w, hw⟩ ↦ ⟨w, w.2, ?_⟩, fun ⟨z, hz, hz2⟩ ↦ ⟨⟨z, hz⟩, Subtype.ext ?_⟩⟩
+  refine ⟨fun ⟨w, hw⟩ ↦ ⟨w, w.property, ?_⟩, fun ⟨z, hz, hz2⟩ ↦ ⟨⟨z, hz⟩, Subtype.ext ?_⟩⟩
   · simpa [sq] using congr(Subtype.val $(hw.symm))
   · simpa [sq] using hz2.symm
 
@@ -465,18 +465,18 @@ relation submodule of the family `r|_s` (see `mem_multiquadraticRelations`). -/
 noncomputable def multiquadraticRelations (s : Finset ι) (r : ι → L) :
     Submodule (ZMod 2) (ι → ZMod 2) :=
   Submodule.map (Function.ExtendByZero.linearMap (ZMod 2) (ZMod 2) (Subtype.val : ↥s → ι))
-    (rootRelations fun i : ↥s ↦ r i.1)
+    (rootRelations fun i : ↥s ↦ r i.val)
 
 theorem mem_multiquadraticRelations {s : Finset ι} {r : ι → L} (hr : ∀ i ∈ s, r i ≠ 0)
     {ε : ι → ZMod 2} :
     ε ∈ multiquadraticRelations s r
       ↔ (∀ i ∉ s, ε i = 0) ∧ IsSquare (∏ i ∈ s with ε i = 1, r i) := by
-  have hrne (i : ↥s) : r i.1 ≠ 0 := hr i.1 i.2
+  have hrne (i : ↥s) : r i.val ≠ 0 := hr i.val i.property
   have hoff (v : ↥s → ZMod 2) {i : ι} (hi : i ∉ s) :
       Function.ExtendByZero.linearMap (ZMod 2) (ZMod 2) (Subtype.val : ↥s → ι) v i = 0 := by
-    have hnot : ¬∃ a : ↥s, (a : ι) = i := fun ⟨y, hyi⟩ ↦ hi (hyi ▸ y.2)
+    have hnot : ¬∃ a : ↥s, (a : ι) = i := fun ⟨y, hyi⟩ ↦ hi (hyi ▸ y.property)
     simp [Function.extend_apply' _ _ _ hnot]
-  refine ⟨fun h ↦ ?_, fun ⟨hsupp, hsq⟩ ↦ ⟨fun i : ↥s ↦ ε i.1, ?_, ?_⟩⟩
+  refine ⟨fun h ↦ ?_, fun ⟨hsupp, hsq⟩ ↦ ⟨fun i : ↥s ↦ ε i.val, ?_, ?_⟩⟩
   · obtain ⟨v, hv, rfl⟩ := h
     refine ⟨fun i hi ↦ hoff v hi, ?_⟩
     rw [← Finset.prod_filter_coe_sort]
@@ -484,7 +484,7 @@ theorem mem_multiquadraticRelations {s : Finset ι} {r : ι → L} (hr : ∀ i �
   · rwa [SetLike.mem_coe, mem_rootRelations hrne, Finset.prod_filter_coe_sort s (ε · = 1) r]
   · funext i
     by_cases hi : i ∈ s
-    · simpa using Subtype.val_injective.extend_apply (fun y : ↥s ↦ ε y.1) 0 ⟨i, hi⟩
+    · simpa using Subtype.val_injective.extend_apply (fun y : ↥s ↦ ε y.val) 0 ⟨i, hi⟩
     · rw [hoff _ hi, hsupp i hi]
 
 theorem indicator_mem_multiquadraticRelations_iff {s t : Finset ι} (hts : t ⊆ s) {r : ι → L}
@@ -505,7 +505,7 @@ variable {L : Type*} [Field L] [DecidableEq L] {ι : Type*}
 
 theorem finrank_multiquadraticRelations (s : Finset ι) (r : ι → L) :
     Module.finrank (ZMod 2) (multiquadraticRelations s r)
-      = Module.finrank (ZMod 2) (rootRelations fun i : ↥s ↦ r i.1) :=
+      = Module.finrank (ZMod 2) (rootRelations fun i : ↥s ↦ r i.val) :=
   (Submodule.equivMapOfInjective _
     (Function.ExtendByZero.linearMap_injective _ _ Subtype.val_injective) _).symm.finrank_eq
 

@@ -1,4 +1,4 @@
-module  -- shake: keep-all --deprecated_module: ignore
+module -- shake: keep-all -- deprecated_module: ignore
 
 public import QuadraticIterates.ArchMath1992
 public import QuadraticIterates.ArchMath1992.Iterates
