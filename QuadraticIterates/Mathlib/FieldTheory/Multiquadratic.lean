@@ -8,12 +8,12 @@ module
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Relrank
+public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 
 import Mathlib.Data.FunLike.Fintype
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import QuadraticIterates.Mathlib.Algebra.BigOperators
 import QuadraticIterates.Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import QuadraticIterates.Mathlib.Algebra.Group.Subgroup.Ker
 import QuadraticIterates.Mathlib.GroupTheory.PGroup
 import QuadraticIterates.Mathlib.GroupTheory.RegularWreathProduct
 import QuadraticIterates.Mathlib.LinearAlgebra.Pi
@@ -355,17 +355,10 @@ variable {L : Type*} [Field L]
 
 /-- The group `Lˣ/(Lˣ)²` of nonzero square classes of the field `L`, written additively so that
 it becomes a `ZMod 2`-module. -/
-abbrev SquareClasses (L : Type*) [Field L] : Type _ :=
-  Additive (Lˣ ⧸ (powMonoidHom 2 : Lˣ →* Lˣ).range)
+abbrev SquareClasses (L : Type*) [Field L] := Additive (Units.ModPow L 2)
 
 instance : Module (ZMod 2) (SquareClasses L) :=
-  AddCommGroup.zmodModule (G := SquareClasses L) fun x ↦ by
-    apply Additive.toMul.injective
-    have hsq : Additive.toMul x ^ 2 = 1 := by
-      refine QuotientGroup.induction_on (Additive.toMul x) fun u ↦ ?_
-      rw [← QuotientGroup.mk_pow]
-      exact (QuotientGroup.eq_one_iff _).mpr ⟨u, rfl⟩
-    simpa [two_nsmul, pow_two] using hsq
+  AddCommGroup.zmodModule fun x ↦ congr(Additive.ofMul $(Units.ModPow.pow_eq_one x.toMul))
 
 variable [DecidableEq L]
 
@@ -379,8 +372,7 @@ def sqClass (r : L) : SquareClasses L :=
 theorem sqClass_eq_zero_iff (r : L) : sqClass r = 0 ↔ IsSquare r := by
   rcases eq_or_ne r 0 with rfl | hr
   · simp
-  rw [sqClass, dite_eq_right hr, ← ofMul_one, Additive.ofMul.apply_eq_iff_eq,
-    QuotientGroup.eq_one_iff, Units.mem_range_powMonoidHom_two_iff, Units.val_mk0]
+  rw [sqClass, dite_eq_right hr, ofMul_eq_zero, Units.ModPow.mk_eq_one_iff_isSquare, Units.val_mk0]
 
 @[simp] theorem sqClass_one : sqClass (1 : L) = 0 := (sqClass_eq_zero_iff 1).mpr IsSquare.one
 
